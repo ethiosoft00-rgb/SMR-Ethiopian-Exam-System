@@ -29,6 +29,8 @@ const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY;
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const STORAGE_BUCKET = process.env.SMR_STORAGE_BUCKET || 'smr-scans';
+// Bucket used by index.html for the exam paper photos
+const ANSWER_BUCKET = process.env.SMR_ANSWER_BUCKET || 'answer-sheets';
 
 if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !SUPABASE_SERVICE_ROLE_KEY) {
     console.error('Missing Supabase configuration in .env');
@@ -274,6 +276,136 @@ app.post(
 );
 
 // ============================================================
+// DELETE A SUBMISSION (paper) + its answers + its image files
+// This is the route the "Delete" button calls.
+// ============================================================
+
+// Turns a Supabase public URL into the file path inside the bucket.
+function storagePathFromUrl(url) {
+    const text = String(url || '');
+    const marker = '/' + ANSWER_BUCKET + '/';
+    const i = text.indexOf(marker);
+    if (i === -1) return null;
+
+    const rest = text.substring(i + marker.length).split('?')[0];
+
+    try {
+        return decodeURIComponent(rest);
+    } catch (e) {
+        return rest;
+    }
+}
+
+app.delete('/api/submissions/:id', requireTeacher, async (req, res) => {
+    try {
+        const id = String(req.params.id || '');
+
+        if (!/^[0-9a-fA-F-]{20,64}$/.test(id)) {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid paper ID.'
+            });
+        }
+
+        const { data: sub, error: findError } = await supabaseAdmin
+            .from('submissions')
+            .select('id, teacher_id, pages, storage_path')
+            .eq('id', id)
+            .maybeSingle();
+
+        if (findError) {
+            console.error('Submission lookup error:', findError);
+            return res.status(500).json({
+                success: false,
+                message: 'Could not look up this paper.'
+            });
+        }
+
+        if (!sub) {
+            return res.status(404).json({
+                success: false,
+                message: 'Paper not found (it may already be deleted).'
+            });
+        }
+
+        if (sub.teacher_id !== req.user.id && req.profile.role !== 'admin') {
+            return res.status(403).json({
+                success: false,
+                message: 'You cannot delete this paper.'
+            });
+        }
+
+        // 1) delete the answers
+        const delAnswers = await supabaseAdmin
+            .from('submission_answers')
+            .delete()
+            .eq('submission_id', id);
+
+        if (delAnswers.error) {
+            console.error('Delete answers error:', delAnswers.error);
+            return res.status(500).json({
+                success: false,
+                message: 'Could not delete the answers: ' + delAnswers.error.message
+            });
+        }
+
+        // 2) delete the submission row
+        const delSub = await supabaseAdmin
+            .from('submissions')
+            .delete()
+            .eq('id', id);
+
+        if (delSub.error) {
+            console.error('Delete submission error:', delSub.error);
+            return res.status(500).json({
+                success: false,
+                message: 'Could not delete the paper: ' + delSub.error.message
+            });
+        }
+
+        // 3) delete the image files (best effort, never fails the request)
+        try {
+            const urls = [];
+            if (Array.isArray(sub.pages)) sub.pages.forEach((p) => urls.push(p));
+            if (sub.storage_path) urls.push(sub.storage_path);
+
+            const paths = Array.from(new Set(
+                urls.map(storagePathFromUrl).filter(Boolean)
+            ));
+
+            if (paths.length > 0) {
+                const rm = await supabaseAdmin.storage
+                    .from(ANSWER_BUCKET)
+                    .remove(paths);
+
+                if (rm.error) {
+                    console.warn('Storage cleanup warning:', rm.error.message);
+                }
+            }
+        } catch (cleanupError) {
+            console.warn('Storage cleanup failed:', cleanupError.message);
+        }
+
+        res.json({ success: true, message: 'Paper deleted.' });
+
+    } catch (error) {
+        console.error('Delete submission error:', error);
+        res.status(500).json({
+            success: false,
+            message: 'An unexpected error occurred while deleting.'
+        });
+    }
+});
+
+// Any other /api route that does not exist: answer in JSON, not plain text
+app.use('/api', (req, res) => {
+    res.status(404).json({
+        success: false,
+        message: 'API route not found: ' + req.method + ' ' + req.originalUrl
+    });
+});
+
+// ============================================================
 // STATIC WEBSITE
 // ============================================================
 
@@ -286,9 +418,15 @@ const blockedNames = new Set([
 ]);
 
 app.use((req, res, next) => {
-    const requestedName = path.basename(
-        decodeURIComponent(req.path)
-    ).toLowerCase();
+    let requestedName = '';
+
+    try {
+        requestedName = path.basename(
+            decodeURIComponent(req.path)
+        ).toLowerCase();
+    } catch (e) {
+        return res.status(400).send('Bad request');
+    }
 
     if (
         requestedName.startsWith('.') ||
@@ -363,7 +501,8 @@ const server = app.listen(PORT, HOST, () => {
     console.log('========================================');
     console.log(' Local:  http://localhost:' + PORT);
     console.log(' Health: http://localhost:' + PORT + '/health');
-    console.log(' Upload: POST /api/scans');
+    console.log(' Upload: POST   /api/scans');
+    console.log(' Delete: DELETE /api/submissions/:id');
     console.log('========================================');
 
     if (!fs.existsSync(path.join(ROOT, 'index.html'))) {

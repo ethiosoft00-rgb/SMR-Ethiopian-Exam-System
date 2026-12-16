@@ -5,6 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SMR</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+async function smrExpandPdfs(files) {
+  var out = [];
+  for (var f of files) {
+    if (f.type !== 'application/pdf' && !/\.pdf$/i.test(f.name)) { out.push(f); continue; }
+    try {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      var pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer(), isEvalSupported: false }).promise;
+      for (var n = 1; n <= pdf.numPages; n++) {
+        var page = await pdf.getPage(n);
+        var size = page.getViewport({ scale: 1 });
+        var view = page.getViewport({ scale: 1800 / Math.max(size.width, size.height) });
+        var canvas = document.createElement('canvas');
+        canvas.width = view.width; canvas.height = view.height;
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport: view }).promise;
+        var blob = await new Promise(function (r) { canvas.toBlob(r, 'image/jpeg', 0.9); });
+        out.push(new File([blob], f.name.replace(/\.pdf$/i, '') + '_page' + n + '.jpg', { type: 'image/jpeg', lastModified: f.lastModified }));
+      }
+    } catch (e) { toast('Could not read ' + f.name + ': ' + e.message, 'error'); }
+  }
+  return out;
+}
+</script>
 
 <style>
 * { box-sizing: border-box; }
@@ -180,6 +204,25 @@ body.dashboard-page {
 .banner-results  { background-image: url('https://images.unsplash.com/photo-1606761568499-6d2451b23c66?w=1200&q=80'); }
 .banner-overview { background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&q=80'); }
 .banner-requests { background-image: url('https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=1200&q=80'); }
+.tab-banner { height: 320px; font-size: 26px; border: 4px solid #fff; }
+.banner-overview { background-image: url('images/overview.jpg'), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600&q=80'); }
+.banner-students { background-image: url('images/students.jpg'), url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1600&q=80'); }
+.banner-courses  { background-image: url('images/courses.jpg'), url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1600&q=80'); }
+.banner-exams    { background-image: url('images/exams.jpg'), url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1600&q=80'); }
+.banner-grading  { background-image: url('images/grading.jpg'), url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1600&q=80'); }
+.banner-rank     { background-image: url('images/rank.jpg'), url('https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=1600&q=80'); }
+.banner-ai       { background-image: url('images/ai.jpg'), url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1600&q=80'); }
+.banner-results  { background-image: url('images/results.jpg'), url('https://images.unsplash.com/photo-1606761568499-6d2451b23c66?w=1600&q=80'); }
+.banner-requests { background-image: url('images/requests.jpg'), url('https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=1600&q=80'); }
+.tile-bahirdar   { background-image: url('images/bdu.jpg'), url('https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=800&q=80'); }
+.image-tile { height: 220px; }
+.image-gallery { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+body.login-page, body:has(#regId) {
+  background: linear-gradient(rgba(0,30,60,.55), rgba(0,30,60,.55)),
+    url('images/bdu.jpg') center/cover fixed,
+    url('https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=1920&q=80') center/cover fixed;
+}
+@media (max-width: 600px) { .tab-banner { height: 200px; } }
 </style>
 </head>
 
@@ -244,8 +287,8 @@ body.dashboard-page {
 </div>
 </template>
 
-<!-- ===== END OF PART 1 — Part 2 continues here ===== -->
- <!-- ===== PAGE: ADMIN (#admin) ===== -->
+<!-- ===== END OF PART 2 — Part 3 continues here ===== -->
+  <!-- ===== PAGE: ADMIN (#admin) ===== -->
 <template id="tpl-admin">
 <div class="topbar">
   <h2>🏛️ Admin Dashboard</h2>
@@ -535,8 +578,8 @@ body.dashboard-page {
 </div>
 </template>
 
-<!-- ===== END OF PART 2 — Part 3 continues here ===== -->
- <!-- ===== PAGE: TEACHER (#teacher) ===== -->
+<!-- ===== END OF PART 3 — Part 4 continues here ===== -->
+  <!-- ===== PAGE: TEACHER (#teacher) ===== -->
 <template id="tpl-teacher">
 <div class="topbar">
   <h2>📚 Teacher Dashboard</h2>
@@ -669,7 +712,7 @@ body.dashboard-page {
         <label style="display:block;font-size:13px;margin:3px 0;"><input type="radio" name="gqKeySrc" value="text" onchange="gqKeySrcChanged()" style="width:auto;margin-right:6px;">Type the answers</label>
 
         <div id="gqKeyImgBox" class="hidden" style="margin-top:8px;">
-          <input type="file" id="gqKeyFiles" accept="image/*" multiple />
+          <input type="file" id="gqKeyFiles" accept="image/*,application/pdf" multiple />
         </div>
         <div id="gqKeyTextBox" class="hidden" style="margin-top:8px;">
           <textarea id="gqKeyText" placeholder="Answers: 1.B 2.C 3.Paris" style="height:70px;font-family:monospace;"></textarea>
@@ -690,12 +733,18 @@ body.dashboard-page {
 
       <div class="dropzone" id="gqDrop">
         <div style="margin-bottom:8px;">📄 Choose photos or scanned images, or drag them here</div>
-        <input type="file" id="gqFiles" accept="image/*" multiple onchange="gqFilesChosen(this)" />
+        <input type="file" id="gqFiles" accept="image/*,application/pdf" multiple onchange="gqFilesChosen(this)" />
         <div class="upload-actions">
           <button class="primary" onclick="openCamera()" style="background:#00b894;">📷 Take Photo</button>
+          <button class="primary" id="gqScanBtn" onclick="gqScan()">🖨️ Scan from scanner</button>
         </div>
-        <div style="font-size:12px;color:#888;margin-top:8px;">Scanner: scan to image files (JPG or PNG), then choose them above.</div>
+        <label style="display:block;margin-top:8px;">
+          <input type="checkbox" id="gqOnePaper" style="width:auto;"> All chosen files are pages of ONE student
+        </label>
+        <!-- FIX 2: hidden input used by the Scan button -->
+        <input type="file" id="gqScanFiles" accept="image/*,application/pdf" multiple class="hidden" onchange="gqFilesChosen(this)" />
       </div>
+      <!-- FIX 1: the dropzone is now closed here -->
 
       <details style="margin-top:12px;">
         <summary style="cursor:pointer;font-size:13px;color:#555;">Or type answers (one block per student, blank line between students)</summary>
@@ -867,8 +916,8 @@ body.dashboard-page {
 </div>
 </template>
 
-<!-- ===== END OF PART 3 — Part 4 continues here ===== -->
- <!-- ===== ROUTER: mounts ONE page at a time. URLs: #login #register #admin #teacher #student ===== -->
+<!-- ===== END OF PART 4 — Part 5 continues here ===== -->
+  <!-- ===== ROUTER: mounts ONE page at a time. URLs: #login #register #admin #teacher #student ===== -->
 <script>
 (function () {
   var PAGES = {
@@ -1496,11 +1545,11 @@ async function askAIForAdmin(question, profiles, submissions) {
 })();
 </script>
 
-<!-- ===== END OF PART 4 — Part 5 continues here ===== -->
- <script>
+<!-- ===== END OF PART 5 — Part 6 continues here ===== -->
+  <script>
 // ============================================================
 // 6. TEACHER PAGE
-//    PART 5 opens this block. PART 6 continues it and closes it.
+//    PART 6 opens this block. PART 7 continues it and closes it.
 // ============================================================
 (function () {
   if (!document.getElementById('teacherName')) return;
@@ -2329,7 +2378,7 @@ async function askAIForAdmin(question, profiles, submissions) {
     }
   }
 
-  // ---------- expose the functions used by onclick="..." in Part 3 ----------
+  // ---------- expose the functions used by onclick="..." in Part 4 ----------
   Object.assign(window, {
     showTab: showTab, renderStudents: renderStudents, showStudentDetail: showStudentDetail, addStudent: addStudent,
     addCourse: addCourse, addExam: addExam, updateExamTotal: updateExamTotal,
@@ -2342,16 +2391,16 @@ async function askAIForAdmin(question, profiles, submissions) {
     downloadBulkReportPDF: downloadBulkReportPDF, printEachStudentInGroup: printEachStudentInGroup
   });
 
-  // ===== END OF PART 5 — the function and <script> are still OPEN. Part 6 continues right here. =====
+  // ===== END OF PART 6: the function and <script> are still OPEN. Part 7 continues right here. =====
       // ============================================================
-  // PART 6 — GRADE PAPERS: upload -> queue -> AI worker -> review
+  // PART 7: GRADE PAPERS: upload -> queue -> AI worker -> review
   // ============================================================
   var gq = {
     keys: {},            // examId -> answer key rows (cache)
     running: false,      // AI worker is running
     stop: false,         // pause requested
     uploading: false,
-    pending: [],         // files waiting to be uploaded
+    pending: [],         // items waiting to be uploaded
     seen: {},            // files already added this session (prevents double upload)
     queue: [],           // rows shown in the queue table
     reviewList: [],      // rows shown in the review screen
@@ -2386,6 +2435,20 @@ async function askAIForAdmin(question, profiles, submissions) {
     if (!el) return;
     el.className = 'msg ' + (type || '');
     el.textContent = text || '';
+  }
+
+  // Calls the Node server (server.js). Sends the login token.
+  async function smrApi(method, url, body) {
+    var s = await supabase.auth.getSession();
+    if (!s.data.session) throw new Error('Please log in again.');
+    var res = await fetch(url, {
+      method: method,
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + s.data.session.access_token },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    var data = await res.json().catch(function () { return {}; });
+    if (!res.ok) throw new Error(data.message || 'HTTP ' + res.status);
+    return data;
   }
 
   function parseAnswerPairs(text) {
@@ -2451,6 +2514,7 @@ async function askAIForAdmin(question, profiles, submissions) {
     var btn = document.querySelector('#gqKeyMarksBox button');
     setButtonLoading(btn, 'Reading key...');
     try {
+
       var marks = parseInt(document.getElementById('gqKeyMarks').value, 10) || 1;
       var answers = {}, questions = {};
 
@@ -2458,7 +2522,7 @@ async function askAIForAdmin(question, profiles, submissions) {
         answers = parseAnswerPairs(document.getElementById('gqKeyText').value);
         questions = parseQuestionText(document.getElementById('gqKeyQuestions').value);
       } else {
-        var files = document.getElementById('gqKeyFiles').files;
+        var files = await smrExpandPdfs(Array.from(document.getElementById('gqKeyFiles').files));
         if (!files.length) { gqSetMsg('Choose the answer key photo(s) first.', 'err'); return; }
         for (var i = 0; i < files.length; i++) {
           gqSetMsg('Reading answer key ' + (i + 1) + ' of ' + files.length + '...', 'ok');
@@ -2487,7 +2551,6 @@ async function askAIForAdmin(question, profiles, submissions) {
       if (ins.error) throw new Error(ins.error.message);
 
       var total = rows.length * marks;
-      await supabase.from('exams').update({ total_marks: total }).eq('id', examId);
 
       gq.keys[examId] = null;
       await gqShowKeyInfo();
@@ -2496,6 +2559,7 @@ async function askAIForAdmin(question, profiles, submissions) {
       gqKeySrcChanged();
       gqSetMsg('Answer key saved: ' + rows.length + ' questions, ' + total + ' marks.', 'ok');
       toast('Answer key saved.', 'success');
+      document.getElementById('gqKeyFiles').value = '';
     } catch (e) {
       gqSetMsg('Could not save the key: ' + e.message, 'err');
     } finally {
@@ -2534,7 +2598,7 @@ async function askAIForAdmin(question, profiles, submissions) {
     if (c) c.textContent = n;
   }
 
-  // ---------- upload (ONE place: files, drag and drop, camera) ----------
+  // ---------- upload (ONE place: files, drag and drop, scan, camera) ----------
   async function gqUploadFile(file, examId) {
     var ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
     var path = 'auto-' + examId + '/' + Date.now() + '_' + Math.random().toString(36).slice(2, 7) + '.' + ext;
@@ -2549,19 +2613,45 @@ async function askAIForAdmin(question, profiles, submissions) {
     gqEnqueueFiles(files, false);
   }
 
-  function gqEnqueueFiles(files, isCamera) {
+  // Scan button: phones/tablets use the camera, computers open a file chooser
+  // for the images or PDFs that the scanner software saved.
+  function gqScan() {
+    if (!gqExamId()) { toast('Select an exam first (step 1).', 'info'); return; }
+    var isTouch = (navigator.maxTouchPoints || 0) > 0 && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isTouch && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      openCamera();
+      return;
+    }
+    var input = document.getElementById('gqScanFiles');
+    if (!input) { toast('Scan input not found. Use "Choose files" instead.', 'error'); return; }
+    toast('Scan your papers with your scanner software, then choose the saved files.', 'info');
+    input.click();
+  }
+
+  async function gqEnqueueFiles(files, isCamera) {
+    files = await smrExpandPdfs(files);
     var examId = gqExamId();
     if (!examId) { toast('Select an exam first (step 1).', 'info'); return; }
-    var added = 0;
+
+    var valid = [];
     files.forEach(function (f) {
       if (!f.type || f.type.indexOf('image/') !== 0) { toast(f.name + ' is not an image. Skipped.', 'warning'); return; }
       var sig = f.name + '|' + f.size + '|' + f.lastModified;
       if (!isCamera && gq.seen[sig] && !confirm('"' + f.name + '" was already added. Add it again?')) return;
       gq.seen[sig] = true;
-      gq.pending.push({ file: f, examId: examId });
-      added++;
+      valid.push(f);
     });
-    if (added > 0 && !gq.uploading) gqPumpUploads();
+    if (valid.length === 0) return;
+
+    var onePaperBox = document.getElementById('gqOnePaper');
+    var onePaper = !isCamera && onePaperBox && onePaperBox.checked && valid.length > 1;
+
+    if (onePaper) {
+      gq.pending.push({ files: valid, examId: examId });
+    } else {
+      valid.forEach(function (f) { gq.pending.push({ files: [f], examId: examId }); });
+    }
+    if (!gq.uploading) gqPumpUploads();
   }
 
   async function gqPumpUploads() {
@@ -2572,18 +2662,21 @@ async function askAIForAdmin(question, profiles, submissions) {
         var item = gq.pending.shift();
         gqSetMsg('Uploading ' + (ok + failed + 1) + ' of ' + total + '...', 'ok');
         try {
-          var small = await compressImage(item.file);
-          var url = await gqUploadFile(small, item.examId);
+          var urls = [];
+          for (var i = 0; i < item.files.length; i++) {
+            var small = await compressImage(item.files[i]);
+            urls.push(await gqUploadFile(small, item.examId));
+          }
           var ins = await supabase.from('submissions').insert({
             exam_id: item.examId, teacher_id: currentUser.id, student_id: null,
             status: 'pending', review_status: 'waiting',
-            pages: [url], storage_path: url, queued_at: new Date().toISOString()
+            pages: urls, storage_path: urls[0], queued_at: new Date().toISOString()
           });
           if (ins.error) throw new Error(ins.error.message);
           ok++;
         } catch (e) {
           failed++;
-          toast('Could not add ' + item.file.name + ': ' + e.message, 'error');
+          toast('Could not add ' + (item.files[0] ? item.files[0].name : 'paper') + ': ' + e.message, 'error');
         }
         total = Math.max(total, ok + failed + gq.pending.length);
         if (ok % 3 === 0) gqLoadQueue();
@@ -2844,17 +2937,18 @@ async function askAIForAdmin(question, profiles, submissions) {
     gqStartWorker();
   }
 
+  // Delete a paper (calls DELETE /api/submissions/:id in server.js)
   async function gqDeleteRow(id) {
-    if (!confirm('Delete this paper from the queue? This cannot be undone.')) return;
-    await supabase.from('submission_answers').delete().eq('submission_id', id);
-    var r = await supabase.from('submissions').delete().eq('id', id);
-    if (r.error) { toast('Delete failed: ' + r.error.message, 'error'); return; }
+    if (!confirm('Delete this paper? This cannot be undone.')) return;
+    try { await smrApi('DELETE', '/api/submissions/' + id); }
+    catch (e) { toast('Delete failed: ' + e.message, 'error'); return; }
     gq.renderedId = null;
     await gqLoadQueue();
-    gqRefreshBadge();
     await gqLoadReviewList(null);
+    gqRefreshBadge();
     await loadStudentScores();
     renderStudents();
+    toast('Deleted.', 'success');
   }
 
   // ---------- queue table ----------
@@ -2873,7 +2967,7 @@ async function askAIForAdmin(question, profiles, submissions) {
     var r = await supabase.from('submissions')
       .select('id, review_status, id_read, student_id, total_score, total_possible, pages, typed_text, error_message, queued_at')
       .eq('teacher_id', currentUser.id).eq('exam_id', examId)
-      .order('queued_at', { ascending: true }).limit(500);
+      .order('queued_at', { ascending: false }).limit(500);
     if (r.error) {
       tbody.innerHTML = '<tr><td colspan="7" style="color:#a00;">Error: ' + escHtml(r.error.message) + '</td></tr>';
       return;
@@ -3249,10 +3343,10 @@ async function askAIForAdmin(question, profiles, submissions) {
     }
   }
 
-  // ---------- expose the grading functions used by onclick="..." in Part 3 ----------
+  // ---------- expose the grading functions used by onclick="..." in Part 4 ----------
   Object.assign(window, {
     gqExamChanged: gqExamChanged, gqKeySrcChanged: gqKeySrcChanged, gqSaveKey: gqSaveKey,
-    gqFilesChosen: gqFilesChosen, gqAddTyped: gqAddTyped,
+    gqFilesChosen: gqFilesChosen, gqAddTyped: gqAddTyped, gqScan: gqScan,
     gqToggleWorker: gqToggleWorker, gqRetryFailed: gqRetryFailed, gqRetryOne: gqRetryOne,
     gqLoadQueue: gqLoadQueue, gqDeleteRow: gqDeleteRow, gqOpenReview: gqOpenReview,
     gqReviewFilterChanged: gqReviewFilterChanged, gqReviewMove: gqReviewMove,
@@ -3266,8 +3360,8 @@ async function askAIForAdmin(question, profiles, submissions) {
 })();
 </script>
 
-<!-- ===== END OF PART 6 — Part 7 continues here ===== -->
- <script>
+<!-- ===== END OF PART 7 — Part 8 continues here ===== -->
+  <script>
 // ============================================================
 // 7. ADMIN PAGE
 // ============================================================
@@ -3804,19 +3898,15 @@ async function doLogin() {
   var emailRes = await supabase.rpc(RPC_LOGIN_EMAIL, { p_login_id: id });
   if (emailRes.error || !emailRes.data) return loginMsg('Invalid ID or password.', 'err');
 
-var signIn = await supabase.auth.signInWithPassword({
+  var signIn = await supabase.auth.signInWithPassword({
     email: emailRes.data,
     password: pw
-});
+  });
 
-if (signIn.error) {
+  if (signIn.error) {
     console.error('SUPABASE LOGIN ERROR:', signIn.error);
-
-    return loginMsg(
-        'Login failed: ' + signIn.error.message,
-        'err'
-    );
-}
+    return loginMsg('Login failed: ' + signIn.error.message, 'err');
+  }
 
   var prof = await supabase.from('profiles').select('role, is_banned').eq('id', signIn.data.user.id).single();
   if (prof.error || !prof.data) {
