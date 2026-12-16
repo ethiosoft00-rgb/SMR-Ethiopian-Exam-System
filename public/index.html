@@ -3804,8 +3804,19 @@ async function doLogin() {
   var emailRes = await supabase.rpc(RPC_LOGIN_EMAIL, { p_login_id: id });
   if (emailRes.error || !emailRes.data) return loginMsg('Invalid ID or password.', 'err');
 
-  var signIn = await supabase.auth.signInWithPassword({ email: emailRes.data, password: pw });
-  if (signIn.error) return loginMsg('Invalid ID or password.', 'err');
+var signIn = await supabase.auth.signInWithPassword({
+    email: emailRes.data,
+    password: pw
+});
+
+if (signIn.error) {
+    console.error('SUPABASE LOGIN ERROR:', signIn.error);
+
+    return loginMsg(
+        'Login failed: ' + signIn.error.message,
+        'err'
+    );
+}
 
   var prof = await supabase.from('profiles').select('role, is_banned').eq('id', signIn.data.user.id).single();
   if (prof.error || !prof.data) {
