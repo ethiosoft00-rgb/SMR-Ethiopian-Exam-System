@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Teshome Ayenew - Bahir Dar University">
 <title>SMR</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -65,6 +66,7 @@ th { background: #f7f9fc; color: #1a3d6d; }
 tr:hover { background: #f9fbfd; }
 .correct { color: #060; font-weight: bold; }
 .incorrect { color: #a00; font-weight: bold; }
+.partial { color: #e67e22; font-weight: bold; }
 
 .tabbar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
 .tabbar button { width: auto; padding: 8px 16px; background: #e9eef5; color: #1a3d6d; margin-top: 0; }
@@ -124,6 +126,19 @@ tr:hover { background: #f9fbfd; }
 .ans-input { width: 100%; padding: 6px; margin: 0; }
 .review-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .review-actions button { width: auto; padding: 10px 18px; font-weight: bold; color: white; margin: 0; }
+/* ===== credit levels, ordered review list, scanner, builder credit ===== */
+.lvl-select { width: auto; min-width: 120px; padding: 6px; margin: 0; font-size: 12px; border-radius: 6px; }
+.lvl-select.lvl-high { background: #e0f7ef; border-color: #00b894; }
+.lvl-select.lvl-mid  { background: #eaf2ff; border-color: #1a73e8; }
+.lvl-select.lvl-low  { background: #fff4e6; border-color: #e67e22; }
+.lvl-select.lvl-none { background: #ffe9e9; border-color: #e74c3c; }
+.lvl-hint { font-size: 11px; color: #777; margin-top: 3px; max-width: 150px; }
+.review-strip { max-height: 190px; overflow-y: auto; border: 1px solid #e0e6ee; border-radius: 8px; margin-bottom: 12px; position: relative; background: white; }
+.strip-row { display: grid; grid-template-columns: 46px 80px 1fr 80px 84px; gap: 8px; align-items: center; padding: 8px 10px; border-bottom: 1px solid #eef1f5; border-left: 4px solid transparent; font-size: 13px; cursor: pointer; }
+.strip-row:hover { background: #f4f8ff; }
+.strip-row.active { background: #e8f0fe; border-left-color: #1a73e8; }
+.sc-label { display: block; font-size: 12px; font-weight: bold; margin-top: 8px; }
+.built-by { font-size: 12px; color: #666; margin-top: 4px; }
 .btn-approve { background: #00b894; }
 .btn-edit    { background: #e67e22; }
 .btn-reject  { background: #e74c3c; }
@@ -240,6 +255,7 @@ body.login-page, body:has(#regId) {
     <div style="margin-bottom:24px;">
       <h1 style="color:white;font-size:32px;text-shadow:2px 2px 10px rgba(0,0,0,0.7);margin:0 0 8px 0;">Student Mark Recognition</h1>
       <p style="color:#cfe2ff;font-size:15px;margin:0 0 14px 0;text-shadow:1px 1px 4px rgba(0,0,0,0.6);">For Universities, Colleges, High Schools &amp; Junior Schools</p>
+      <p style="color:#9fc3f5;font-size:12px;margin:0 0 14px 0;text-shadow:1px 1px 4px rgba(0,0,0,0.6);">Built by Teshome Ayenew · 3rd-year Computer Science student, Bahir Dar University</p>
       <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;">
         <span style="background:rgba(255,255,255,0.15);color:white;padding:6px 14px;border-radius:20px;font-size:12px;border:1px solid rgba(255,255,255,0.3);">⚡ Reduce Effort</span>
         <span style="background:rgba(255,255,255,0.15);color:white;padding:6px 14px;border-radius:20px;font-size:12px;border:1px solid rgba(255,255,255,0.3);">🎯 Reduce Errors</span>
@@ -287,8 +303,8 @@ body.login-page, body:has(#regId) {
 </div>
 </template>
 
-<!-- ===== END OF PART 2 — Part 3 continues here ===== -->
-  <!-- ===== PAGE: ADMIN (#admin) ===== -->
+<!-- ===== END OF PART 1 — Part 2 continues here ===== -->
+   <!-- ===== PAGE: ADMIN (#admin) ===== -->
 <template id="tpl-admin">
 <div class="topbar">
   <h2>🏛️ Admin Dashboard</h2>
@@ -490,6 +506,7 @@ body.login-page, body:has(#regId) {
 
   <div style="text-align:center;margin-top:24px;font-size:12px;color:#666;">
     Customer Service: <a href="https://t.me/TE21HUSH" target="_blank">@TE21HUSH</a>
+    <div class="built-by">System built by Teshome Ayenew — 3rd-year Computer Science student, Bahir Dar University</div>
   </div>
 </div>
 </template>
@@ -574,12 +591,13 @@ body.login-page, body:has(#regId) {
 
   <div style="text-align:center;margin-top:24px;font-size:12px;color:#666;">
     Customer Service: <a href="https://t.me/TE21HUSH" target="_blank">@TE21HUSH</a>
+    <div class="built-by">System built by Teshome Ayenew — 3rd-year Computer Science student, Bahir Dar University</div>
   </div>
 </div>
 </template>
 
-<!-- ===== END OF PART 3 — Part 4 continues here ===== -->
-  <!-- ===== PAGE: TEACHER (#teacher) ===== -->
+<!-- ===== END OF PART 2 — Part 3 continues here ===== -->
+   <!-- ===== PAGE: TEACHER (#teacher) ===== -->
 <template id="tpl-teacher">
 <div class="topbar">
   <h2>📚 Teacher Dashboard</h2>
@@ -600,7 +618,6 @@ body.login-page, body:has(#regId) {
     <button id="tab-reports" onclick="showTab('reports')">📊 Reports</button>
     <button id="tab-ai" onclick="showTab('ai')">AI Assistant</button>
   </div>
-
   <!-- ===== OVERVIEW ===== -->
   <div id="view-overview" class="view"><div class="tab-banner banner-overview"><span>Teacher Overview</span></div>
     <div class="card">
@@ -719,9 +736,13 @@ body.login-page, body:has(#regId) {
           <textarea id="gqKeyQuestions" placeholder="Questions (optional): 1.What is 2+2? 2.Capital of France?" style="height:60px;"></textarea>
         </div>
         <div id="gqKeyMarksBox" class="hidden" style="margin-top:8px;">
+          <div style="background:#fff;border:1px solid #f0d2aa;border-radius:6px;padding:8px;margin-bottom:8px;font-size:13px;">
+            <label style="display:block;margin:3px 0;"><input type="radio" name="gqKeyMode" value="replace" checked style="width:auto;margin-right:6px;"><b>Replace</b> the old key with this one</label>
+            <label style="display:block;margin:3px 0;"><input type="radio" name="gqKeyMode" value="add" style="width:auto;margin-right:6px;"><b>Additional</b>: keep the old key and add these answers to it</label>
+          </div>
           <input type="number" id="gqKeyMarks" value="1" min="1" placeholder="Marks per question" />
           <button class="primary" onclick="gqSaveKey()" style="background:#e67e22;width:auto;padding:9px 18px;">💾 Read and save this answer key to the exam</button>
-          <p style="font-size:12px;color:#a60;margin:4px 0 0;">The key is saved to the exam before grading starts and replaces the old key.</p>
+          <p style="font-size:12px;color:#a60;margin:4px 0 0;">Replace = old key deleted. Additional = new questions are added to the saved key (you can upload the key in several files).</p>
         </div>
       </div>
     </div>
@@ -732,6 +753,10 @@ body.login-page, body:has(#regId) {
       <p style="font-size:13px;color:#666;margin-top:0;">The student ID must be written on each paper. Every page is uploaded once and added to the queue. The AI then grades the queue one paper at a time, in order.</p>
 
       <div class="dropzone" id="gqDrop">
+        <div style="background:#fff;border:1px solid #d9d4ff;border-radius:8px;padding:8px 10px;margin-bottom:10px;text-align:left;font-size:13px;">
+          <label style="display:block;margin:3px 0;"><input type="radio" name="gqUploadMode" value="new" checked style="width:auto;margin-right:6px;"><b>New student</b>: every file is a new paper (ID written on it). Papers are taken in order automatically.</label>
+          <label style="display:block;margin:3px 0;"><input type="radio" name="gqUploadMode" value="extra" style="width:auto;margin-right:6px;"><b>Additional page</b>: add these file(s) to the PREVIOUS student's paper (no ID needed on this page).</label>
+        </div>
         <div style="margin-bottom:8px;">📄 Choose photos or scanned images, or drag them here</div>
         <input type="file" id="gqFiles" accept="image/*,application/pdf" multiple onchange="gqFilesChosen(this)" />
         <div class="upload-actions">
@@ -782,6 +807,7 @@ body.login-page, body:has(#regId) {
             <option value="approved">Approved</option>
             <option value="rejected">Rejected</option>
             <option value="failed">Failed</option>
+            <option value="all">All papers (in order)</option>
           </select>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
@@ -790,6 +816,8 @@ body.login-page, body:has(#regId) {
           <button class="btn-nav" onclick="gqReviewMove(1)" style="color:white;">Next ▶</button>
         </div>
       </div>
+
+      <div id="gqReviewStrip" class="review-strip"></div>
 
       <div id="gqReviewEmpty" style="color:#888;font-size:14px;padding:16px;text-align:center;">No papers here yet.</div>
 
@@ -806,7 +834,7 @@ body.login-page, body:has(#regId) {
             </div>
             <div style="overflow-x:auto;">
               <table>
-                <thead><tr><th>Q#</th><th>Student answer</th><th>Correct</th><th>Marks</th></tr></thead>
+                <thead><tr><th>Q#</th><th>Student answer</th><th>Correct</th><th>Marks</th><th>Credit level</th></tr></thead>
                 <tbody id="gqReviewAnswers"></tbody>
               </table>
             </div>
@@ -875,6 +903,7 @@ body.login-page, body:has(#regId) {
 
   <div style="text-align:center;margin-top:24px;font-size:12px;color:#666;">
     Customer Service: <a href="https://t.me/TE21HUSH" target="_blank">@TE21HUSH</a>
+    <div class="built-by">System built by Teshome Ayenew — 3rd-year Computer Science student, Bahir Dar University</div>
   </div>
 </div>
 
@@ -887,6 +916,35 @@ body.login-page, body:has(#regId) {
   </div>
   <div id="cameraCount" style="color:white;font-size:13px;margin-top:10px;"></div>
   <canvas id="cameraCanvas" style="display:none;"></canvas>
+</div>
+
+<!-- SCANNER MODAL -->
+<div id="scannerModal" class="modal-overlay">
+  <div class="modal-box">
+    <h3 style="margin-top:0;color:#1a3d6d;">🖨️ Scan from scanner</h3>
+    <p style="color:#666;font-size:12px;margin-top:0;">Uses the scanner plugged into the computer where the SMR server is running (<b>node server.js</b>). Windows only.</p>
+    <div id="scMsg" class="msg"></div>
+    <label class="sc-label">Scanner</label>
+    <select id="scDevice"><option value="">Looking for scanners...</option></select>
+    <label class="sc-label">Source</label>
+    <select id="scSource">
+      <option value="flatbed">Flatbed glass (one paper at a time)</option>
+      <option value="feeder">Automatic document feeder (many papers)</option>
+      <option value="dialog">Open the scanner's own window</option>
+    </select>
+    <label class="sc-label">Quality</label>
+    <select id="scDpi">
+      <option value="150">150 dpi (fast)</option>
+      <option value="200" selected>200 dpi (recommended)</option>
+      <option value="300">300 dpi (sharp, slower)</option>
+    </select>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap;">
+      <button onclick="scRefreshDevices()" style="width:auto;background:#5a6b82;color:white;padding:10px 16px;margin:0;">🔄 Find scanners</button>
+      <button id="scGoBtn" onclick="scStartScan()" style="width:auto;background:#00b894;color:white;padding:10px 20px;font-weight:bold;margin:0;">▶ Scan</button>
+      <button onclick="scChooseFiles()" style="width:auto;background:#6c5ce7;color:white;padding:10px 16px;margin:0;">📁 Choose saved files instead</button>
+      <button onclick="scClose()" style="width:auto;background:#e74c3c;color:white;padding:10px 16px;margin:0;">Close</button>
+    </div>
+  </div>
 </div>
 
 <!-- DOWNLOAD OPTIONS MODAL -->
@@ -916,8 +974,8 @@ body.login-page, body:has(#regId) {
 </div>
 </template>
 
-<!-- ===== END OF PART 4 — Part 5 continues here ===== -->
-  <!-- ===== ROUTER: mounts ONE page at a time. URLs: #login #register #admin #teacher #student ===== -->
+<!-- ===== END OF PART 3 — Part 4 continues here ===== -->
+   <!-- ===== ROUTER: mounts ONE page at a time. URLs: #login #register #admin #teacher #student ===== -->
 <script>
 (function () {
   var PAGES = {
@@ -1103,6 +1161,34 @@ function hidePageLoader() {
 // ---------- 4. SHARED HELPERS ----------
 function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
+// ---- Builder credit (shown on the pages and told to the AI assistants) ----
+var SMR_ABOUT = 'You are the assistant inside SMR (Student Mark Recognition), an AI-powered exam grading system. ' +
+  'If anyone asks who built, created, developed or owns this system, answer that it was built by Teshome Ayenew, a 3rd-year Computer Science student at Bahir Dar University. Do not mention this unless you are asked.';
+
+// ---- Server addresses ----
+// SMR_API_BASE: where the Node server (server.js) lives. '' = the same site that served this page.
+// On Vercel there is no Node server, so "Delete" falls back to talking to Supabase directly.
+var SMR_API_BASE = '';
+// SMR_SCANNER_BASE: the computer that has the scanner and runs "node server.js".
+// (When this page is opened from http://localhost:5000 the same address is used automatically.)
+var SMR_SCANNER_BASE = 'http://localhost:5000';
+
+// Keeps ONE row per question number (the newest one), so a paper can never show a question twice.
+function dedupeAnswers(list) {
+  var rows = (list || []).slice();
+  if (rows.length && rows.every(function (a) { return a.created_at; })) {
+    rows.sort(function (a, b) { var x = String(a.created_at), y = String(b.created_at); return x < y ? -1 : (x > y ? 1 : 0); });
+  }
+  var byQ = {}, order = [];
+  rows.forEach(function (a) {
+    var q = a.question_number;
+    if (!Object.prototype.hasOwnProperty.call(byQ, q)) order.push(q);
+    byQ[q] = a;
+  });
+  order.sort(function (x, y) { return x - y; });
+  return order.map(function (q) { return byQ[q]; });
+}
+
 function escapeQuote(s) {
   return String(s).replace(/'/g, '').replace(/"/g, '').replace(/\\/g, '').replace(/[\r\n]+/g, ' ');
 }
@@ -1151,7 +1237,6 @@ function fileToBase64(file) {
     reader.readAsDataURL(file);
   });
 }
-
 // Shrinks big phone/scanner photos before upload so uploading and AI reading are faster.
 // Returns a File (JPEG, longest side max 1800px). Falls back to the original file on any problem.
 function compressImage(file) {
@@ -1188,21 +1273,31 @@ async function callGroqAI(body) {
   var lastErr = null;
   for (var attempt = 0; attempt < 3; attempt++) {
     try {
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, 60000);
       var response = await fetch(AI_PROXY_URL, {
+        signal: ctrl.signal,
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ body: body })
       });
       var text = await response.text();
-      if (response.status === 429 || response.status >= 500) {
+      clearTimeout(timer);
+          if (response.status === 429 || response.status >= 500) {
         lastErr = new Error('Proxy HTTP ' + response.status + ': ' + text.substring(0, 200));
-        await sleep(1500 * (attempt + 1));
+        var waitMs = 1500 * (attempt + 1);
+        if (response.status === 429) {
+          var tm = text.match(/try again in ([\d.]+)\s*s/i);
+          waitMs = tm ? Math.ceil(parseFloat(tm[1]) * 1000) + 1000 : 20000;
+        }
+        await sleep(waitMs);
         continue;
       }
       if (!response.ok) throw new Error('Proxy HTTP ' + response.status + ': ' + text.substring(0, 300));
       try { return JSON.parse(text); }
       catch (e) { throw new Error('Bad response: ' + text.substring(0, 200)); }
     } catch (e) {
+      if (e && e.name === 'AbortError') e = new Error('AI request timed out (60 s).');
       lastErr = e;
       if (String(e.message).indexOf('Proxy HTTP 4') === 0) throw e;
       await sleep(1500 * (attempt + 1));
@@ -1214,7 +1309,7 @@ async function callGroqAI(body) {
 async function callGroqChat(prompt, maxTokens, temperature) {
   var data = await callGroqAI({
     model: 'openai/gpt-oss-120b',
-    messages: [{ role: 'user', content: prompt }],
+    messages: [{ role: 'system', content: SMR_ABOUT }, { role: 'user', content: prompt }],
     temperature: (temperature === undefined ? 0 : temperature),
     max_tokens: (maxTokens || 600)
   });
@@ -1359,7 +1454,7 @@ async function askAIForAdmin(question, profiles, submissions) {
 
       var answersResult = await supabase.from('submission_answers').select('*').eq('submission_id', submissionId).order('question_number');
       var keysResult = await supabase.from('answer_keys').select('*').eq('exam_id', submission.exam_id).order('question_number');
-      var answers = answersResult.data || [];
+      var answers = dedupeAnswers(answersResult.data || []);
       var keys = keysResult.data || [];
 
       var html = '';
@@ -1385,8 +1480,9 @@ async function askAIForAdmin(question, profiles, submissions) {
         var keyRow = keys.filter(function (k) { return k.question_number === a.question_number; })[0];
         var correctAns = keyRow ? keyRow.correct_answer : '-';
         var questionText = (keyRow && keyRow.question_text) ? keyRow.question_text : '';
-        var cls = a.is_correct ? 'correct' : 'incorrect';
-        var icon = a.is_correct ? '\u2713 Correct' : '\u2717 Wrong';
+        var partial = !a.is_correct && (a.awarded_marks || 0) > 0;
+        var cls = a.is_correct ? 'correct' : (partial ? 'partial' : 'incorrect');
+        var icon = a.is_correct ? '\u2713 Correct' : (partial ? '\u25D0 Partial' : '\u2717 Wrong');
         html += '<tr>' +
           '<td>' + a.question_number + '</td>' +
           '<td>' + escHtml(questionText || '-') + '</td>' +
@@ -1545,11 +1641,11 @@ async function askAIForAdmin(question, profiles, submissions) {
 })();
 </script>
 
-<!-- ===== END OF PART 5 — Part 6 continues here ===== -->
-  <script>
+<!-- ===== END OF PART 4 — Part 5 continues here ===== -->
+   <script>
 // ============================================================
 // 6. TEACHER PAGE
-//    PART 6 opens this block. PART 7 continues it and closes it.
+//    PART 5 opens this block. PART 6 continues it and closes it.
 // ============================================================
 (function () {
   if (!document.getElementById('teacherName')) return;
@@ -1760,7 +1856,7 @@ async function askAIForAdmin(question, profiles, submissions) {
       html += '<p style="margin:0 0 8px 0;font-weight:bold;">' + escHtml(s.exams.title) + ' (' + escHtml(s.exams.courses ? s.exams.courses.name : '-') + ') — Score: ' + (s.total_score || 0) + ' / ' + examTotal + '</p>';
 
       var answersRes = await supabase.from('submission_answers').select('*').eq('submission_id', s.id).order('question_number');
-      var answers = answersRes.data || [];
+      var answers = dedupeAnswers(answersRes.data || []);
       var keysRes = await supabase.from('answer_keys').select('*').eq('exam_id', s.exam_id).order('question_number');
       var keys = keysRes.data || [];
 
@@ -1770,8 +1866,9 @@ async function askAIForAdmin(question, profiles, submissions) {
         html += '<table><thead><tr><th>Q#</th><th>Question</th><th>Student</th><th>Correct</th><th>Result</th><th>Marks</th></tr></thead><tbody>';
         answers.forEach(function (a) {
           var keyRow = keys.filter(function (k) { return k.question_number === a.question_number; })[0];
-          var cls = a.is_correct ? 'correct' : 'incorrect';
-          var icon = a.is_correct ? '\u2713' : '\u2717';
+          var partial = !a.is_correct && (a.awarded_marks || 0) > 0;
+        var cls = a.is_correct ? 'correct' : (partial ? 'partial' : 'incorrect');
+          var icon = a.is_correct ? '\u2713' : (partial ? '\u25D0' : '\u2717');
           html += '<tr><td>' + a.question_number + '</td>' +
             '<td>' + escHtml(keyRow && keyRow.question_text ? keyRow.question_text : '-') + '</td>' +
             '<td>' + escHtml(a.student_answer || '-') + '</td>' +
@@ -1785,7 +1882,6 @@ async function askAIForAdmin(question, profiles, submissions) {
     }
     document.getElementById('sdResults').innerHTML = html;
   }
-
   async function addStudent() {
     var msgEl = document.getElementById('sMsg');
     msgEl.className = 'msg'; msgEl.textContent = '';
@@ -2378,7 +2474,7 @@ async function askAIForAdmin(question, profiles, submissions) {
     }
   }
 
-  // ---------- expose the functions used by onclick="..." in Part 4 ----------
+  // ---------- expose the functions used by onclick="..." in Part 3 ----------
   Object.assign(window, {
     showTab: showTab, renderStudents: renderStudents, showStudentDetail: showStudentDetail, addStudent: addStudent,
     addCourse: addCourse, addExam: addExam, updateExamTotal: updateExamTotal,
@@ -2390,10 +2486,9 @@ async function askAIForAdmin(question, profiles, submissions) {
     printBulkReport: printBulkReport, downloadBulkReportCSV: downloadBulkReportCSV,
     downloadBulkReportPDF: downloadBulkReportPDF, printEachStudentInGroup: printEachStudentInGroup
   });
-
-  // ===== END OF PART 6: the function and <script> are still OPEN. Part 7 continues right here. =====
-      // ============================================================
-  // PART 7: GRADE PAPERS: upload -> queue -> AI worker -> review
+  // ===== END OF PART 5: the function and <script> are still OPEN. Part 6 continues right here. =====
+          // ============================================================
+  // PART 6: GRADE PAPERS: upload -> queue -> AI worker -> review
   // ============================================================
   var gq = {
     keys: {},            // examId -> answer key rows (cache)
@@ -2412,6 +2507,9 @@ async function askAIForAdmin(question, profiles, submissions) {
   var GQ_PAPER_PROMPT =
     'You are reading a student exam paper. Find the student ID written on the paper and every question number with its answer. ' +
     'Return ONLY JSON like {"id":"STU-001","answers":{"1":"A","2":"B","3":"Paris"}}. If no ID is visible use "". No other text.';
+
+  var GQ_EXTRA = '__EXTRA__';   // marks an "additional page" that joins the previous paper
+  function gqIdLabel(v) { return v === GQ_EXTRA ? '(extra page)' : (v || '-'); }
 
   // ---------- small helpers ----------
   function gqExamId() { var el = document.getElementById('gqExam'); return el ? el.value : ''; }
@@ -2441,7 +2539,7 @@ async function askAIForAdmin(question, profiles, submissions) {
   async function smrApi(method, url, body) {
     var s = await supabase.auth.getSession();
     if (!s.data.session) throw new Error('Please log in again.');
-    var res = await fetch(url, {
+    var res = await fetch(SMR_API_BASE + url, {
       method: method,
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + s.data.session.access_token },
       body: body ? JSON.stringify(body) : undefined
@@ -2478,6 +2576,47 @@ async function askAIForAdmin(question, profiles, submissions) {
     try { return JSON.parse(m[0]); } catch (e) { return null; }
   }
 
+  function gqCleanAns(v) {
+    var s = String(v === null || v === undefined ? '' : v).trim();
+    return s.length === 1 ? s.toUpperCase() : s;
+  }
+
+  // keeps full written answers: "3. cascading style sheet"
+  function parseAnswerLines(text) {
+    var out = {}, m;
+    var flat = String(text || '').replace(/\r/g, ' ').replace(/\n/g, ' ').replace(/\s+/g, ' ').trim();
+    var re = /(?:^|\s)(\d{1,3})\s*[\.\)\:\=]\s*(.*?)(?=\s+\d{1,3}\s*[\.\)\:\=]|$)/g;
+    while ((m = re.exec(flat)) !== null) {
+      var n = parseInt(m[1], 10), t = gqCleanAns(m[2]);
+      if (n > 0 && t && !out[n]) out[n] = t;
+    }
+    return out;
+  }
+
+  async function gqReadKeyPage(b64) {
+    var text = await callGroqVision(
+      'This is a teacher answer key. Find every question number and its correct answer (the teacher may write "Correct answer = A" or a short written answer). ' +
+      'Return ONLY JSON like {"answers":{"1":"A","2":"B","3":"cascading style sheet"},"questions":{"1":"What does HTML mean?"}}. ' +
+      'Use "" for a question text you cannot read. No other text.', b64, 1200);
+    var out = { answers: {}, questions: {} };
+    var json = extractJsonObject(text);
+    if (json && json.answers && typeof json.answers === 'object') {
+      Object.keys(json.answers).forEach(function (q) {
+        var n = parseInt(q, 10), v = gqCleanAns(json.answers[q]);
+        if (n > 0 && v) out.answers[n] = v;
+      });
+      if (json.questions && typeof json.questions === 'object') {
+        Object.keys(json.questions).forEach(function (q) {
+          var n = parseInt(q, 10), v = String(json.questions[q] || '').trim();
+          if (n > 0 && v) out.questions[n] = v;
+        });
+      }
+    } else {
+      out.answers = parseAnswerPairs(text);
+    }
+    return out;
+  }
+
   // ---------- answer keys ----------
   async function gqLoadKeys(examId, force) {
     if (!force && gq.keys[examId]) return gq.keys[examId];
@@ -2510,16 +2649,19 @@ async function askAIForAdmin(question, profiles, submissions) {
     if (!examId) { toast('Select an exam first.', 'info'); return; }
     var src = document.querySelector('input[name="gqKeySrc"]:checked').value;
     if (src === 'saved') { toast('Choose "Upload answer key" or "Type the answers" first.', 'info'); return; }
+    var modeEl = document.querySelector('input[name="gqKeyMode"]:checked');
+    var addMode = !!(modeEl && modeEl.value === 'add');
 
     var btn = document.querySelector('#gqKeyMarksBox button');
     setButtonLoading(btn, 'Reading key...');
     try {
-
       var marks = parseInt(document.getElementById('gqKeyMarks').value, 10) || 1;
       var answers = {}, questions = {};
 
       if (src === 'text') {
-        answers = parseAnswerPairs(document.getElementById('gqKeyText').value);
+        var tk = document.getElementById('gqKeyText').value;
+        var byPairs = parseAnswerPairs(tk), byLines = parseAnswerLines(tk);
+        answers = Object.keys(byLines).length >= Object.keys(byPairs).length ? byLines : byPairs;
         questions = parseQuestionText(document.getElementById('gqKeyQuestions').value);
       } else {
         var files = await smrExpandPdfs(Array.from(document.getElementById('gqKeyFiles').files));
@@ -2528,36 +2670,54 @@ async function askAIForAdmin(question, profiles, submissions) {
           gqSetMsg('Reading answer key ' + (i + 1) + ' of ' + files.length + '...', 'ok');
           var small = await compressImage(files[i]);
           var b64 = await fileToBase64(small);
-          var text = await callGroqVision('Extract question numbers and correct answers. Return ONLY: 1.A 2.B 3.C.', b64, 800);
-          var pairs = parseAnswerPairs(text);
-          Object.keys(pairs).forEach(function (q) { if (!answers[q]) answers[q] = pairs[q]; });
+          var page = await gqReadKeyPage(b64);
+          Object.keys(page.answers).forEach(function (q) { if (!answers[q]) answers[q] = page.answers[q]; });
+          Object.keys(page.questions).forEach(function (q) { if (!questions[q]) questions[q] = page.questions[q]; });
         }
       }
 
       var qNums = Object.keys(answers);
       if (qNums.length === 0) { gqSetMsg('No answers found in the key.', 'err'); return; }
 
-      var existing = await gqLoadKeys(examId, true);
-      if (existing.length > 0 && !confirm('Replace the saved answer key (' + existing.length + ' questions) with this new one (' + qNums.length + ' questions)?')) return;
-
       var rows = qNums.map(function (q) {
         var n = parseInt(q, 10);
         return { exam_id: examId, question_number: n, question_text: questions[n] || null, correct_answer: answers[q], marks: marks, is_workout: false };
       }).sort(function (a, b) { return a.question_number - b.question_number; });
 
-      var del = await supabase.from('answer_keys').delete().eq('exam_id', examId);
-      if (del.error) throw new Error(del.error.message);
-      var ins = await supabase.from('answer_keys').insert(rows);
-      if (ins.error) throw new Error(ins.error.message);
+      var existing = await gqLoadKeys(examId, true);
+      var toInsert = rows;
 
-      var total = rows.length * marks;
+      if (addMode && existing.length > 0) {
+        var have = {};
+        existing.forEach(function (k) { have[k.question_number] = true; });
+        var dupNums = rows.filter(function (r) { return have[r.question_number]; }).map(function (r) { return r.question_number; });
+        var overwrite = false;
+        if (dupNums.length) overwrite = confirm('Question(s) ' + dupNums.join(', ') + ' are already in the saved key.\n\nOK = replace those with the new answers\nCancel = keep the old answers for them');
+        toInsert = rows.filter(function (r) { return !have[r.question_number] || overwrite; });
+        if (!toInsert.length) { gqSetMsg('Nothing new to add: all these questions are already in the key.', 'err'); return; }
+        if (overwrite && dupNums.length) {
+          var d1 = await supabase.from('answer_keys').delete().eq('exam_id', examId).in('question_number', dupNums);
+          if (d1.error) throw new Error(d1.error.message);
+        }
+      } else {
+        if (existing.length > 0 && !confirm('Replace the saved answer key (' + existing.length + ' questions) with this new one (' + qNums.length + ' questions)?')) return;
+        var del = await supabase.from('answer_keys').delete().eq('exam_id', examId);
+        if (del.error) throw new Error(del.error.message);
+      }
+
+      var ins = await supabase.from('answer_keys').insert(toInsert);
+      if (ins.error) throw new Error(ins.error.message);
 
       gq.keys[examId] = null;
       await gqShowKeyInfo();
+      var nowKeys = gq.keys[examId] || [];
+      var total = 0;
+      nowKeys.forEach(function (k) { total += (k.marks || 0); });
       await refreshExams();
       document.querySelector('input[name="gqKeySrc"][value="saved"]').checked = true;
+      document.querySelector('input[name="gqKeyMode"][value="replace"]').checked = true;
       gqKeySrcChanged();
-      gqSetMsg('Answer key saved: ' + rows.length + ' questions, ' + total + ' marks.', 'ok');
+      gqSetMsg((addMode ? 'Added ' + toInsert.length + ' question(s). ' : 'Answer key saved. ') + 'The key now has ' + nowKeys.length + ' questions, ' + total + ' marks.', 'ok');
       toast('Answer key saved.', 'success');
       document.getElementById('gqKeyFiles').value = '';
     } catch (e) {
@@ -2615,7 +2775,126 @@ async function askAIForAdmin(question, profiles, submissions) {
 
   // Scan button: phones/tablets use the camera, computers open a file chooser
   // for the images or PDFs that the scanner software saved.
+  // "Scan from scanner": phones use the camera; computers talk to the real scanner through server.js (Windows WIA).
   function gqScan() {
+    if (!gqExamId()) { toast('Select an exam first (step 1).', 'info'); return; }
+    var isTouch = (navigator.maxTouchPoints || 0) > 0 && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isTouch && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) { openCamera(); return; }
+    scOpen();
+  }
+
+  function scBase() {
+    var h = location.hostname;
+    return (h === 'localhost' || h === '127.0.0.1') ? '' : SMR_SCANNER_BASE;
+  }
+
+  function scMsg(text, type) {
+    var el = document.getElementById('scMsg');
+    if (!el) return;
+    el.className = 'msg ' + (type || '');
+    el.textContent = text || '';
+  }
+
+  function scUnreachableText() {
+    return 'Cannot reach the scanner service at ' + (scBase() || 'this site') + '. On the computer that has the scanner: open a terminal in the SMR folder, run "node server.js" and keep it open, then press "Find scanners". If Chrome asks to allow access to devices on your local network, click Allow.';
+  }
+
+  async function scApi(method, path, body, timeoutMs) {
+    var s = await supabase.auth.getSession();
+    if (!s.data.session) throw new Error('Please log in again.');
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, timeoutMs || 20000);
+    var res;
+    try {
+      res = await fetch(scBase() + path, {
+        method: method,
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + s.data.session.access_token },
+        body: body ? JSON.stringify(body) : undefined,
+        signal: ctrl.signal
+      });
+    } catch (e) {
+      clearTimeout(timer);
+      var timedOut = !!(e && e.name === 'AbortError');
+      var err = new Error(timedOut ? 'The scanner did not answer in time.' : 'SERVER_UNREACHABLE');
+      err.unreachable = !timedOut;
+      throw err;
+    }
+    try {
+      var data = await res.json().catch(function () { return {}; });
+      if (!res.ok || data.success === false) throw new Error(data.message || ('HTTP ' + res.status));
+      return data;
+    } finally { clearTimeout(timer); }
+  }
+
+  function scDataUrlToFile(dataUrl, name) {
+    var b64 = String(dataUrl).split(',')[1] || '';
+    var bin = atob(b64);
+    var arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new File([arr], name, { type: 'image/jpeg', lastModified: Date.now() });
+  }
+
+  function scOpen() {
+    document.getElementById('scannerModal').style.display = 'flex';
+    scMsg('', '');
+    scRefreshDevices();
+  }
+
+  function scClose() { document.getElementById('scannerModal').style.display = 'none'; }
+
+  // the old way: choose the files your scanner software saved
+  function scChooseFiles() { scClose(); gqScanFileChooser(); }
+
+  async function scRefreshDevices() {
+    var sel = document.getElementById('scDevice');
+    sel.innerHTML = '<option value="">Looking for scanners...</option>';
+    scMsg('Looking for scanners...', 'ok');
+    try {
+      var data = await scApi('GET', '/api/scanner/devices', null, 40000);
+      if (data.supported === false) {
+        sel.innerHTML = '<option value="">No scanner support</option>';
+        scMsg(data.message || 'Scanner support needs a Windows computer.', 'err');
+        return;
+      }
+      var list = data.devices || [];
+      if (!list.length) {
+        sel.innerHTML = '<option value="">No scanner found</option>';
+        scMsg('No scanner found. Check the USB cable, the power and that the scanner driver is installed in Windows, then press "Find scanners". You can still use "Open the scanner\'s own window".', 'err');
+        return;
+      }
+      sel.innerHTML = list.map(function (d) { return '<option value="' + escHtml(d.id) + '">' + escHtml(d.name || d.id) + '</option>'; }).join('');
+      scMsg(list.length + ' scanner(s) found. Put the paper in the scanner and press Scan.', 'ok');
+    } catch (e) {
+      sel.innerHTML = '<option value="">Not connected</option>';
+      scMsg(e.unreachable ? scUnreachableText() : 'Scanner error: ' + e.message, 'err');
+    }
+  }
+
+  async function scStartScan() {
+    var devId = document.getElementById('scDevice').value;
+    var source = document.getElementById('scSource').value;
+    var dpi = parseInt(document.getElementById('scDpi').value, 10) || 200;
+    if (!gqExamId()) { scMsg('Select an exam first (step 1).', 'err'); return; }
+    if (!devId && source !== 'dialog') { scMsg('No scanner selected. Press "Find scanners" first.', 'err'); return; }
+    var btn = document.getElementById('scGoBtn');
+    setButtonLoading(btn, source === 'feeder' ? 'Scanning pages...' : 'Scanning...');
+    scMsg(source === 'dialog' ? 'The scanner window is open on the scanner computer. Finish scanning there.' : 'Scanning... keep the scanner lid closed.', 'ok');
+    try {
+      var data = await scApi('POST', '/api/scanner/scan', { deviceId: devId, source: source, dpi: dpi }, 10 * 60 * 1000);
+      var pages = data.pages || [];
+      if (!pages.length) { scMsg('Nothing was scanned.', 'err'); return; }
+      var stamp = Date.now();
+      var files = pages.map(function (p, i) { return scDataUrlToFile(p, 'scan_' + stamp + '_' + (i + 1) + '.jpg'); });
+      scMsg(pages.length + ' page(s) scanned and added to the queue. ' + (source === 'feeder' ? 'Press Close when you are done.' : 'Put the next paper in and press Scan again, or press Close.'), 'ok');
+      await gqEnqueueFiles(files, false);
+    } catch (e) {
+      scMsg(e.unreachable ? scUnreachableText() : 'Scan failed: ' + e.message, 'err');
+    } finally {
+      clearButtonLoading(btn);
+    }
+  }
+
+  function gqScanFileChooser() {
     if (!gqExamId()) { toast('Select an exam first (step 1).', 'info'); return; }
     var isTouch = (navigator.maxTouchPoints || 0) > 0 && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     if (isTouch && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
@@ -2643,10 +2922,19 @@ async function askAIForAdmin(question, profiles, submissions) {
     });
     if (valid.length === 0) return;
 
+    var modeEl = document.querySelector('input[name="gqUploadMode"]:checked');
+    var extra = !!(modeEl && modeEl.value === 'extra');
     var onePaperBox = document.getElementById('gqOnePaper');
     var onePaper = !isCamera && onePaperBox && onePaperBox.checked && valid.length > 1;
 
-    if (onePaper) {
+    if (extra) {
+      // all chosen files are further pages of the PREVIOUS student's paper
+      gq.pending.push({ files: valid, examId: examId, extra: true });
+      if (!isCamera) {
+        var nr = document.querySelector('input[name="gqUploadMode"][value="new"]');
+        if (nr) nr.checked = true;   // back to "New student" so the next paper is not added by mistake
+      }
+    } else if (onePaper) {
       gq.pending.push({ files: valid, examId: examId });
     } else {
       valid.forEach(function (f) { gq.pending.push({ files: [f], examId: examId }); });
@@ -2670,6 +2958,7 @@ async function askAIForAdmin(question, profiles, submissions) {
           var ins = await supabase.from('submissions').insert({
             exam_id: item.examId, teacher_id: currentUser.id, student_id: null,
             status: 'pending', review_status: 'waiting',
+            id_read: item.extra ? GQ_EXTRA : null,
             pages: urls, storage_path: urls[0], queued_at: new Date().toISOString()
           });
           if (ins.error) throw new Error(ins.error.message);
@@ -2684,7 +2973,7 @@ async function askAIForAdmin(question, profiles, submissions) {
     } finally {
       gq.uploading = false;
     }
-    gqSetMsg(ok + ' paper(s) added to the queue' + (failed ? ', ' + failed + ' failed.' : '.'), failed ? 'err' : 'ok');
+    gqSetMsg(ok + ' item(s) added to the queue' + (failed ? ', ' + failed + ' failed.' : '.'), failed ? 'err' : 'ok');
     await gqLoadQueue();
     gqRefreshBadge();
     if (ok > 0) gqStartWorker();
@@ -2767,23 +3056,79 @@ async function askAIForAdmin(question, profiles, submissions) {
 
   function gqDeclaration(item, correctAnswer) {
     if (item.isCorrect) return item.workout ? 'Workout.' : 'Correct.';
-    if (item.awarded > 0) return 'Partial marks.';
+    if (item.awarded > 0) return 'Partial marks (' + Math.round(item.awarded / (item.marks || 1) * 100) + '%).';
     return 'Incorrect. Correct: ' + correctAnswer;
   }
 
+  // Writes the answer rows of one paper WITHOUT ever leaving two rows for the same question.
+  // (Old rows are deleted first. If Supabase silently refuses to delete them, they are updated in place.)
+  async function gqWriteAnswers(subId, rows) {
+    var ex = await supabase.from('submission_answers').select('id, question_number').eq('submission_id', subId);
+    if (ex.error) throw new Error(ex.error.message);
+    if ((ex.data || []).length > 0) {
+      var del = await supabase.from('submission_answers').delete().eq('submission_id', subId);
+      if (del.error) throw new Error(del.error.message);
+      var left = await supabase.from('submission_answers').select('id, question_number').eq('submission_id', subId);
+      var leftRows = left.data || [];
+      if (leftRows.length > 0) {
+        // The database refused to delete the old rows (no DELETE permission). Update them instead of doubling them.
+        var have = {};
+        leftRows.forEach(function (r) { have[r.question_number] = true; });
+        var todo = [];
+        for (var i = 0; i < rows.length; i++) {
+          var row = rows[i];
+          if (!have[row.question_number]) { todo.push(row); continue; }
+          var up = await supabase.from('submission_answers').update({
+            student_answer: row.student_answer, is_correct: row.is_correct,
+            awarded_marks: row.awarded_marks, declaration: row.declaration
+          }).eq('submission_id', subId).eq('question_number', row.question_number).select('id');
+          if (up.error) throw new Error(up.error.message);
+          if (!up.data || up.data.length === 0) todo.push(row);
+        }
+        rows = todo;
+        if (!gq.warnedDelete) {
+          gq.warnedDelete = true;
+          toast('Supabase does not allow deleting old answers. Run smr-database-fixes.sql once (Supabase > SQL Editor).', 'warning');
+        }
+      }
+    }
+    if (rows.length > 0) {
+      var ins = await supabase.from('submission_answers').insert(rows);
+      if (ins.error) throw new Error(ins.error.message);
+    }
+  }
+
+  // Removes a paper. If the database refuses to delete it, the paper is set to "rejected" instead,
+  // so an old/merged paper can never be counted twice. Returns 'deleted' or 'demoted'.
+  async function gqRemoveSubmission(id, note) {
+    await supabase.from('submission_answers').delete().eq('submission_id', id);
+    var d = await supabase.from('submissions').delete().eq('id', id).select('id');
+    if (!d.error && d.data && d.data.length > 0) return 'deleted';
+    var u = await supabase.from('submissions').update({
+      review_status: 'rejected', status: 'pending',
+      error_message: note || 'Replaced by a newer paper (could not be deleted).'
+    }).eq('id', id);
+    if (u.error) throw new Error(u.error.message);
+    return 'demoted';
+  }
+
+  // Turns database errors into something a teacher can understand
+  function gqFriendly(e) {
+    var m = String((e && e.message) || e || '');
+    if (/integer/i.test(m)) {
+      return 'The database stores marks as whole numbers only, so 50% / 75% marks cannot be saved. Run section 3 of smr-database-fixes.sql in Supabase. (' + m + ')';
+    }
+    return m;
+  }
+
   async function gqStoreGrade(subId, grade, studentId, idRead, pages) {
-    var del = await supabase.from('submission_answers').delete().eq('submission_id', subId);
-    if (del.error) throw new Error(del.error.message);
     var rows = grade.items.map(function (it) {
       return {
         submission_id: subId, question_number: it.q, student_answer: it.student,
         is_correct: it.isCorrect, awarded_marks: it.awarded, declaration: gqDeclaration(it, it.correct)
       };
     });
-    if (rows.length) {
-      var ins = await supabase.from('submission_answers').insert(rows);
-      if (ins.error) throw new Error(ins.error.message);
-    }
+    await gqWriteAnswers(subId, rows);
     var upd = await supabase.from('submissions').update({
       total_score: grade.score, total_possible: grade.possible,
       student_id: studentId || null, id_read: idRead || null,
@@ -2814,6 +3159,7 @@ async function askAIForAdmin(question, profiles, submissions) {
         var pages = row.pages || [];
         if (!pages.length) throw new Error('This paper has no page image.');
         for (var i = 0; i < pages.length; i++) {
+                    if (i > 0) await sleep(4000);
           var b64 = await gqImageToBase64(pages[i]);
           var text = await callGroqVision(GQ_PAPER_PROMPT, b64, 1000);
           var json = extractJsonObject(text);
@@ -2832,6 +3178,29 @@ async function askAIForAdmin(question, profiles, submissions) {
       }
       if (Object.keys(answers).length === 0) throw new Error('No answers could be read from this paper.');
 
+      // ADDITIONAL PAGE: join the paper of the previous student (no ID needed)
+      if (!row.typed_text && row.id_read === GQ_EXTRA) {
+        var recent = await supabase.from('submissions').select('*')
+          .eq('teacher_id', currentUser.id).eq('exam_id', row.exam_id)
+          .lt('queued_at', row.queued_at).order('queued_at', { ascending: false }).limit(15);
+        if (recent.error) throw new Error(recent.error.message);
+        var prevRow = (recent.data || []).filter(function (c) { return c.id_read !== GQ_EXTRA; })[0];
+        if (!prevRow) throw new Error('There is no previous paper to add this page to. Upload it again as "New student".');
+        if (prevRow.typed_text || prevRow.review_status !== 'review') {
+          throw new Error('The previous paper is "' + prevRow.review_status + '", so this page cannot be added. Fix or retry the previous paper first, then press Retry here.');
+        }
+        var exP = await supabase.from('submission_answers').select('*').eq('submission_id', prevRow.id);
+        var mergedP = {};
+        (exP.data || []).forEach(function (a) {
+          if (a.student_answer && a.student_answer !== '(blank)') mergedP[a.question_number] = a.student_answer;
+        });
+        Object.keys(answers).forEach(function (q) { if (!mergedP[q]) mergedP[q] = answers[q]; });
+        var pagesP = (prevRow.pages || []).concat(row.pages || []);
+        await gqStoreGrade(prevRow.id, gqGrade(keys, mergedP), prevRow.student_id, prevRow.id_read, pagesP);
+        await gqRemoveSubmission(row.id, 'Merged into the previous paper as an additional page.');
+        return;
+      }
+
       var student = gqFindStudent(idText);
 
       // Join a later page of the same paper (same ID, same exam) onto the paper already in review.
@@ -2842,7 +3211,6 @@ async function askAIForAdmin(question, profiles, submissions) {
           .eq('review_status', 'review').neq('id', row.id).not('id_read', 'is', null);
         target = (cand.data || []).filter(function (c) { return !c.typed_text && normId(c.id_read) === normId(idText); })[0] || null;
       }
-
       if (target) {
         var ex = await supabase.from('submission_answers').select('*').eq('submission_id', target.id);
         var merged = {};
@@ -2852,7 +3220,7 @@ async function askAIForAdmin(question, profiles, submissions) {
         Object.keys(answers).forEach(function (q) { if (!merged[q]) merged[q] = answers[q]; });
         var allPages = (target.pages || []).concat(row.pages || []);
         await gqStoreGrade(target.id, gqGrade(keys, merged), target.student_id || (student ? student.id : null), target.id_read, allPages);
-        await supabase.from('submissions').delete().eq('id', row.id);
+        await gqRemoveSubmission(row.id, 'Merged into another paper of the same student.');
         return;
       }
 
@@ -2931,23 +3299,86 @@ async function askAIForAdmin(question, profiles, submissions) {
     if (n) gqStartWorker();
   }
 
+  // Puts a paper that is stuck on "reading" back in the queue
+  async function gqUnstick(id) {
+    var r = await supabase.from('submissions').update({ review_status: 'waiting', error_message: null }).eq('id', id).eq('review_status', 'reading');
+    if (r.error) { toast('Error: ' + r.error.message, 'error'); return; }
+    toast('Paper put back in the queue.', 'info');
+    await gqLoadQueue();
+    gqStartWorker();
+  }
+
   async function gqRetryOne(id) {
     await supabase.from('submissions').update({ review_status: 'waiting', error_message: null }).eq('id', id);
     await gqLoadQueue();
     gqStartWorker();
   }
 
-  // Delete a paper (calls DELETE /api/submissions/:id in server.js)
+  // Deletes a paper straight from Supabase (used when there is no Node server, e.g. on Vercel).
+  async function gqDeleteDirect(id) {
+    var sel = await supabase.from('submissions').select('id, teacher_id, pages, storage_path').eq('id', id).maybeSingle();
+    if (sel.error) throw new Error(sel.error.message);
+    if (!sel.data) return;
+    var sub = sel.data;
+    var a = await supabase.from('submission_answers').delete().eq('submission_id', id);
+    if (a.error) throw new Error('Could not delete the answers: ' + a.error.message);
+    var d = await supabase.from('submissions').delete().eq('id', id).select('id');
+    if (d.error) throw new Error(d.error.message);
+    if (!d.data || d.data.length === 0) { var blocked = new Error('DB_BLOCKED'); blocked.dbBlocked = true; throw blocked; }
+    // the image files (best effort)
+    try {
+      var urls = Array.isArray(sub.pages) ? sub.pages.slice() : [];
+      if (sub.storage_path) urls.push(sub.storage_path);
+      var marker = '/answer-sheets/', paths = [];
+      urls.forEach(function (u) {
+        var t = String(u || ''), i = t.indexOf(marker);
+        if (i === -1) return;
+        var p = t.substring(i + marker.length).split('?')[0];
+        try { p = decodeURIComponent(p); } catch (x) { }
+        if (paths.indexOf(p) === -1) paths.push(p);
+      });
+      if (paths.length) await supabase.storage.from('answer-sheets').remove(paths);
+    } catch (cleanup) { /* images are not important */ }
+  }
+
+  function gqExplainDeleteError(e) {
+    var m = String((e && e.message) || e || '');
+    var fix = ' Run smr-database-fixes.sql once in Supabase (SQL Editor).';
+    if (e && e.dbBlocked) return 'the database refused to delete it (teachers have no DELETE permission).' + fix;
+    if (/foreign key/i.test(m) || /row-level security/i.test(m) || /permission denied/i.test(m)) return 'the database does not allow teachers to delete the answers of this paper.' + fix;
+    if (/HTTP 403/.test(m)) return 'you are not allowed to delete this paper.';
+    if (/log in again/i.test(m)) return 'your login expired. Please log in again.';
+    return m;
+  }
+
+  // Delete a paper.
+  // 1) tries the Node server (DELETE /api/submissions/:id in server.js)
+  // 2) if there is no Node server (for example the site is on Vercel, which gives "HTTP 404"),
+  //    it deletes straight from Supabase instead
+  // 3) if that is not allowed either, the reason is shown on the screen
   async function gqDeleteRow(id) {
     if (!confirm('Delete this paper? This cannot be undone.')) return;
-    try { await smrApi('DELETE', '/api/submissions/' + id); }
-    catch (e) { toast('Delete failed: ' + e.message, 'error'); return; }
+    try {
+      try { await smrApi('DELETE', '/api/submissions/' + id); }
+      catch (apiErr) {
+        var m = String((apiErr && apiErr.message) || '');
+        var noServer = (apiErr instanceof TypeError) || m === 'HTTP 404' || m.indexOf('API route not found') === 0 || m.indexOf('Failed to fetch') !== -1;
+        if (!noServer) throw apiErr;
+        await gqDeleteDirect(id);
+      }
+    } catch (e) {
+      var why = gqExplainDeleteError(e);
+      gqSetMsg('Delete failed: ' + why, 'err');
+      toast('Delete failed: ' + why, 'error');
+      return;
+    }
     gq.renderedId = null;
     await gqLoadQueue();
     await gqLoadReviewList(null);
     gqRefreshBadge();
     await loadStudentScores();
     renderStudents();
+    gqSetMsg('Paper deleted.', 'ok');
     toast('Deleted.', 'success');
   }
 
@@ -2967,7 +3398,7 @@ async function askAIForAdmin(question, profiles, submissions) {
     var r = await supabase.from('submissions')
       .select('id, review_status, id_read, student_id, total_score, total_possible, pages, typed_text, error_message, queued_at')
       .eq('teacher_id', currentUser.id).eq('exam_id', examId)
-      .order('queued_at', { ascending: false }).limit(500);
+      .order('queued_at', { ascending: true }).limit(500);
     if (r.error) {
       tbody.innerHTML = '<tr><td colspan="7" style="color:#a00;">Error: ' + escHtml(r.error.message) + '</td></tr>';
       return;
@@ -2984,7 +3415,7 @@ async function askAIForAdmin(question, profiles, submissions) {
     var processed = total - counts.waiting - counts.reading;
     document.getElementById('gqProgressFill').style.width = (total ? Math.round(processed / total * 100) : 0) + '%';
     document.getElementById('gqProgressText').textContent = total
-      ? processed + ' of ' + total + ' papers processed' + (gq.running ? ' — AI is working...' : '')
+      ? processed + ' of ' + total + ' papers processed' + (gq.running ? ' — AI is working...' : (counts.reading > 0 ? ' — a paper is stuck on "reading": press Unstick on that row.' : ''))
       : 'The queue is empty.';
 
     if (total === 0) {
@@ -3001,18 +3432,19 @@ async function askAIForAdmin(question, profiles, submissions) {
         ? '<a href="' + escHtml(pages[0]) + '" target="_blank"><img src="' + escHtml(pages[0]) + '" style="height:40px;border-radius:4px;vertical-align:middle;"></a> <span style="font-size:11px;color:#888;">' + pages.length + ' pg</span>'
         : '<span style="font-size:12px;color:#888;">typed</span>';
       var scoreCell = (rs === 'review' || rs === 'approved' || rs === 'rejected') ? (x.total_score || 0) + ' / ' + (x.total_possible || 0) : '-';
-      var studentCell = st ? escHtml(st.full_name) : ((rs === 'waiting' || rs === 'reading') ? '-' : '<span style="color:#c0392b;">Not matched</span>');
+      var studentCell = st ? escHtml(st.full_name) : ((rs === 'waiting' || rs === 'reading') ? '-' : (x.id_read === GQ_EXTRA ? '<span style="color:#888;">joins previous paper</span>' : '<span style="color:#c0392b;">Not matched</span>'));
       var actions = '';
       if (rs === 'review' || rs === 'approved' || rs === 'rejected' || rs === 'failed') {
         actions += '<button onclick="gqOpenReview(\'' + x.id + '\')" style="width:auto;background:#1a73e8;color:white;padding:5px 10px;font-size:11px;margin:2px;">' + (rs === 'review' ? 'Review' : 'View') + '</button>';
       }
       if (rs === 'failed') actions += '<button onclick="gqRetryOne(\'' + x.id + '\')" style="width:auto;background:#6c5ce7;color:white;padding:5px 10px;font-size:11px;margin:2px;">Retry</button>';
-      if (rs !== 'reading') actions += '<button onclick="gqDeleteRow(\'' + x.id + '\')" style="width:auto;background:#e74c3c;color:white;padding:5px 10px;font-size:11px;margin:2px;">Delete</button>';
+      if (rs === 'reading' && !gq.running) actions += '<button onclick="gqUnstick(\'' + x.id + '\')" title="This paper was left half-read. Put it back in the queue." style="width:auto;background:#6c5ce7;color:white;padding:5px 10px;font-size:11px;margin:2px;">Unstick</button>';
+      if (rs !== 'reading' || !gq.running) actions += '<button onclick="gqDeleteRow(\'' + x.id + '\')" style="width:auto;background:#e74c3c;color:white;padding:5px 10px;font-size:11px;margin:2px;">Delete</button>';
       var tr = document.createElement('tr');
       tr.innerHTML =
-        '<td>' + (i + 1) + '</td><td>' + paper + '</td><td>' + escHtml(x.id_read || '-') + '</td>' +
+        '<td>' + (i + 1) + '</td><td>' + paper + '</td><td>' + escHtml(gqIdLabel(x.id_read)) + '</td>' +
         '<td>' + studentCell + '</td><td>' + scoreCell + '</td>' +
-        '<td><span class="st st-' + rs + '" title="' + escHtml(x.error_message || '') + '">' + rs + '</span></td>' +
+        '<td><span class="st st-' + rs + '" title="' + escHtml(x.error_message || '') + '">' + rs + '</span>' + (x.error_message && rs !== 'review' && rs !== 'approved' ? '<div style="font-size:11px;color:#a00;max-width:220px;white-space:normal;">' + escHtml(x.error_message) + '</div>' : '') + '</td>' +
         '<td>' + actions + '</td>';
       tbody.appendChild(tr);
     });
@@ -3024,6 +3456,7 @@ async function askAIForAdmin(question, profiles, submissions) {
   function gqUpdateReviewPos() {
     var n = gq.reviewList.length;
     document.getElementById('gqReviewPos').textContent = (n ? gq.reviewIdx + 1 : 0) + ' / ' + n;
+    gqRenderStrip();
   }
 
   async function gqLoadReviewList(keepId) {
@@ -3033,7 +3466,7 @@ async function askAIForAdmin(question, profiles, submissions) {
     if (!examId) { gq.reviewList = []; }
     else {
       var r = await supabase.from('submissions').select('*')
-        .eq('teacher_id', currentUser.id).eq('exam_id', examId).eq('review_status', filter)
+        .eq('teacher_id', currentUser.id).eq('exam_id', examId).in('review_status', filter === 'all' ? ['review', 'approved', 'rejected', 'failed'] : [filter])
         .order('queued_at', { ascending: true }).limit(500);
       gq.reviewList = r.data || [];
     }
@@ -3054,6 +3487,33 @@ async function askAIForAdmin(question, profiles, submissions) {
       return;
     }
     if (cur.id !== gq.renderedId) await gqRenderReview();
+  }
+
+  // The ordered, scrollable list of every paper in the chosen filter (click a row to open it)
+  function gqRenderStrip() {
+    var el = document.getElementById('gqReviewStrip');
+    if (!el) return;
+    if (!gq.reviewList.length) { el.innerHTML = ''; el.style.display = 'none'; return; }
+    el.style.display = 'block';
+    el.innerHTML = gq.reviewList.map(function (x, i) {
+      var st = x.student_id ? gqStudentById(x.student_id) : null;
+      return '<div class="strip-row' + (i === gq.reviewIdx ? ' active' : '') + '" id="gqstrip_' + i + '" onclick="gqSelectReview(' + i + ')">' +
+        '<b>#' + (i + 1) + '</b>' +
+        '<span>' + escHtml(gqIdLabel(x.id_read)) + '</span>' +
+        '<span>' + (st ? escHtml(st.full_name) : '<i style="color:#c0392b;">Not matched</i>') + '</span>' +
+        '<span>' + (x.total_score || 0) + ' / ' + (x.total_possible || 0) + '</span>' +
+        '<span class="st st-' + x.review_status + '">' + x.review_status + '</span></div>';
+    }).join('');
+    var active = document.getElementById('gqstrip_' + gq.reviewIdx);
+    if (active) el.scrollTop = Math.max(0, active.offsetTop - 60);
+  }
+
+  function gqSelectReview(i) {
+    if (i < 0 || i >= gq.reviewList.length) return;
+    gq.reviewIdx = i;
+    gq.renderedId = null;
+    gqUpdateReviewPos();
+    gqRenderReview();
   }
 
   function gqReviewFilterChanged() {
@@ -3104,7 +3564,7 @@ async function askAIForAdmin(question, profiles, submissions) {
     var exam = allExams.filter(function (e) { return e.id === cur.exam_id; })[0];
     document.getElementById('gqReviewMeta').innerHTML =
       '<div>Status: <span class="st st-' + cur.review_status + '">' + cur.review_status + '</span></div>' +
-      '<div>ID read by AI: <b>' + escHtml(cur.id_read || '(none)') + '</b></div>' +
+      '<div>ID read by AI: <b>' + escHtml(cur.id_read === GQ_EXTRA ? '(extra page)' : (cur.id_read || '(none)')) + '</b></div>' +
       '<div>Student: ' + (matched ? '<b>' + escHtml(matched.full_name) + '</b> (' + escHtml(matched.login_id) + ')' : '<b style="color:#c0392b;">Not matched</b>') + '</div>' +
       '<div>Exam: ' + escHtml(exam ? exam.title : '-') + ' &nbsp;|&nbsp; Pages: ' + (cur.pages || []).length + '</div>' +
       (cur.error_message ? '<div style="color:#c0392b;">Problem: ' + escHtml(cur.error_message) + '</div>' : '');
@@ -3120,7 +3580,7 @@ async function askAIForAdmin(question, profiles, submissions) {
 
     var tbody = document.getElementById('gqReviewAnswers');
     if (!keys.length) {
-      tbody.innerHTML = '<tr><td colspan="4" style="color:#a00;">No answer key saved for this exam.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="5" style="color:#a00;">No answer key saved for this exam.</td></tr>';
     } else {
       tbody.innerHTML = keys.map(function (k) {
         var a = aMap[k.question_number];
@@ -3130,7 +3590,8 @@ async function askAIForAdmin(question, profiles, submissions) {
           '<td>' + k.question_number + (k.question_text ? '<div style="font-size:11px;color:#888;max-width:140px;">' + escHtml(k.question_text) + '</div>' : '') + '</td>' +
           '<td><input class="ans-input" id="gqa_' + k.question_number + '" value="' + escHtml(ans) + '" onchange="gqAnswerEdited(' + k.question_number + ')"></td>' +
           '<td>' + escHtml(k.correct_answer) + '</td>' +
-          '<td style="white-space:nowrap;"><input class="mark-input" type="number" step="0.5" min="0" max="' + k.marks + '" id="gqm_' + k.question_number + '" value="' + marks + '" oninput="gqUpdateReviewTotal()"> / ' + k.marks + '</td>' +
+          '<td style="white-space:nowrap;"><input class="mark-input" type="number" step="0.25" min="0" max="' + k.marks + '" id="gqm_' + k.question_number + '" value="' + marks + '" oninput="gqUpdateReviewTotal()"> / ' + k.marks + '</td>' +
+          '<td>' + gqLevelSelectHtml(k.question_number) + '<div class="lvl-hint" id="gqs_' + k.question_number + '"></div></td>' +
           '</tr>';
       }).join('');
     }
@@ -3138,6 +3599,66 @@ async function askAIForAdmin(question, profiles, submissions) {
 
     var approvedRow = cur.review_status === 'approved';
     document.querySelector('.btn-approve').textContent = approvedRow ? '✅ Approved (save again)' : '✅ Approve and send';
+  }
+
+  // Credit levels: the teacher decides how much of the mark a short answer earns.
+  //   High = 100% (exactly right), Medium = 75%, Low = 50%, None = 0%.
+  // It is NOT automatic: a wrong answer can stay at 0%. The similarity hint is only a suggestion.
+  function gqLevelSelectHtml(q) {
+    return '<select class="lvl-select" id="gql_' + q + '" onchange="gqLevelChosen(' + q + ')">' +
+      '<option value="">Custom</option>' +
+      '<option value="0">0% - None</option>' +
+      '<option value="0.5">50% - Low</option>' +
+      '<option value="0.75">75% - Medium</option>' +
+      '<option value="1">100% - High (exact)</option>' +
+      '</select>';
+  }
+
+  function gqSimilarity(a, b) {
+    a = String(a || ''); b = String(b || '');
+    if (!a.length || !b.length) return 0;
+    var prev = [], cur = [], i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i];
+      for (j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+      }
+      prev = cur;
+    }
+    return 1 - prev[b.length] / Math.max(a.length, b.length);
+  }
+
+  // keeps the level box and the similarity hint in step with the marks and the answer
+  function gqSyncLevel(k, v) {
+    var sel = document.getElementById('gql_' + k.question_number);
+    if (sel) {
+      var ratio = k.marks > 0 ? v / k.marks : 0, val = '';
+      [0, 0.5, 0.75, 1].forEach(function (p) { if (Math.abs(ratio - p) < 0.001) val = String(p); });
+      sel.value = val;
+      sel.className = 'lvl-select' + (val === '1' ? ' lvl-high' : val === '0.75' ? ' lvl-mid' : val === '0.5' ? ' lvl-low' : val === '0' ? ' lvl-none' : '');
+    }
+    var hint = document.getElementById('gqs_' + k.question_number);
+    var ansEl = document.getElementById('gqa_' + k.question_number);
+    if (hint && ansEl) {
+      var a = normalizeAnswer(ansEl.value), b = normalizeAnswer(k.correct_answer);
+      if (!a) hint.textContent = 'No answer written';
+      else if (a === b) hint.textContent = 'Exact match';
+      else {
+        var sim = Math.round(gqSimilarity(a, b) * 100);
+        hint.textContent = 'Similarity ' + sim + '% (' + (sim >= 85 ? 'suggest High' : sim >= 60 ? 'suggest Medium' : sim >= 35 ? 'suggest Low' : 'suggest 0%') + ')';
+      }
+    }
+  }
+
+  function gqLevelChosen(q) {
+    var cur = gqCurrent();
+    if (!cur) return;
+    var k = (gq.keys[cur.exam_id] || []).filter(function (x) { return x.question_number === q; })[0];
+    var sel = document.getElementById('gql_' + q);
+    if (!k || !sel || sel.value === '') return;
+    document.getElementById('gqm_' + q).value = Math.round(k.marks * parseFloat(sel.value) * 100) / 100;
+    gqUpdateReviewTotal();
   }
 
   function gqAnswerEdited(q) {
@@ -3162,6 +3683,7 @@ async function askAIForAdmin(question, profiles, submissions) {
       var v = el ? parseFloat(el.value) : 0;
       if (isNaN(v)) v = 0;
       total += Math.max(0, Math.min(k.marks, v));
+      gqSyncLevel(k, v);
       possible += k.marks;
     });
     document.getElementById('gqReviewTotal').textContent = total + ' / ' + possible;
@@ -3177,7 +3699,7 @@ async function askAIForAdmin(question, profiles, submissions) {
       var ans = (document.getElementById('gqa_' + k.question_number).value || '').trim();
       var v = parseFloat(document.getElementById('gqm_' + k.question_number).value);
       if (isNaN(v)) v = 0;
-      var awarded = Math.max(0, Math.min(k.marks, v));
+      var awarded = Math.round(Math.max(0, Math.min(k.marks, v)) * 100) / 100;
       score += awarded; possible += k.marks;
       items.push({ q: k.question_number, student: ans || '(blank)', correct: k.correct_answer, isCorrect: awarded === k.marks, awarded: awarded, marks: k.marks, workout: !!k.is_workout });
     });
@@ -3185,16 +3707,13 @@ async function askAIForAdmin(question, profiles, submissions) {
   }
 
   async function gqPersistReview(cur, grade, studentId, patch) {
-    var del = await supabase.from('submission_answers').delete().eq('submission_id', cur.id);
-    if (del.error) throw new Error(del.error.message);
     var rows = grade.items.map(function (it) {
       return {
         submission_id: cur.id, question_number: it.q, student_answer: it.student,
         is_correct: it.isCorrect, awarded_marks: it.awarded, declaration: gqDeclaration(it, it.correct)
       };
     });
-    var ins = await supabase.from('submission_answers').insert(rows);
-    if (ins.error) throw new Error(ins.error.message);
+    await gqWriteAnswers(cur.id, rows);
     var upd = await supabase.from('submissions').update(Object.assign({
       total_score: grade.score, total_possible: grade.possible, student_id: studentId || null
     }, patch)).eq('id', cur.id);
@@ -3220,7 +3739,7 @@ async function askAIForAdmin(question, profiles, submissions) {
       await gqPersistReview(cur, grade, studentId, { review_status: keepStatus });
       toast('Edits saved. Score: ' + grade.score + ' / ' + grade.possible, 'success');
       await gqAfterChange(keepStatus === 'review' && cur.review_status !== 'review' ? null : cur.id);
-    } catch (e) { gqReviewMsg('Save failed: ' + e.message, 'err'); }
+    } catch (e) { gqReviewMsg('Save failed: ' + gqFriendly(e), 'err'); }
   }
 
   async function gqApprove() {
@@ -3241,12 +3760,11 @@ async function askAIForAdmin(question, profiles, submissions) {
         status: 'graded', review_status: 'approved', graded_at: new Date().toISOString()
       });
       for (var i = 0; i < olds.length; i++) {
-        await supabase.from('submission_answers').delete().eq('submission_id', olds[i].id);
-        await supabase.from('submissions').delete().eq('id', olds[i].id);
+        await gqRemoveSubmission(olds[i].id, 'Replaced by a newer approved paper.');
       }
       toast('Approved and sent to ' + (student ? student.full_name : 'the student') + '.', 'success');
       await gqAfterChange(null);
-    } catch (e) { gqReviewMsg('Approve failed: ' + e.message, 'err'); }
+    } catch (e) { gqReviewMsg('Approve failed: ' + gqFriendly(e), 'err'); }
   }
 
   async function gqReject() {
@@ -3315,7 +3833,6 @@ async function askAIForAdmin(question, profiles, submissions) {
 
     out.textContent = 'Thinking...';
     document.getElementById('aiSuggestions').innerHTML = '';
-
     try {
       var examsResult = await supabase.from('exams').select('*, courses(name)').eq('teacher_id', currentUser.id);
       var studentsResult = await supabase.from('profiles').select('id, full_name, login_id, grade_level, section, field').eq('role', 'student').limit(50);
@@ -3343,7 +3860,7 @@ async function askAIForAdmin(question, profiles, submissions) {
     }
   }
 
-  // ---------- expose the grading functions used by onclick="..." in Part 4 ----------
+  // ---------- expose the grading functions used by onclick="..." in Part 3 ----------
   Object.assign(window, {
     gqExamChanged: gqExamChanged, gqKeySrcChanged: gqKeySrcChanged, gqSaveKey: gqSaveKey,
     gqFilesChosen: gqFilesChosen, gqAddTyped: gqAddTyped, gqScan: gqScan,
@@ -3352,6 +3869,8 @@ async function askAIForAdmin(question, profiles, submissions) {
     gqReviewFilterChanged: gqReviewFilterChanged, gqReviewMove: gqReviewMove,
     gqAnswerEdited: gqAnswerEdited, gqUpdateReviewTotal: gqUpdateReviewTotal,
     gqApprove: gqApprove, gqSaveEdit: gqSaveEdit, gqReject: gqReject, gqRegradeCurrent: gqRegradeCurrent,
+    gqUnstick: gqUnstick, gqSelectReview: gqSelectReview, gqLevelChosen: gqLevelChosen,
+    scRefreshDevices: scRefreshDevices, scStartScan: scStartScan, scChooseFiles: scChooseFiles, scClose: scClose,
     openCamera: openCamera, capturePhoto: capturePhoto, closeCamera: closeCamera,
     askAI: askAI, useAiSuggestion: useAiSuggestion, testAIProxy: testAIProxy
   });
@@ -3360,8 +3879,8 @@ async function askAIForAdmin(question, profiles, submissions) {
 })();
 </script>
 
-<!-- ===== END OF PART 7 — Part 8 continues here ===== -->
-  <script>
+<!-- ===== END OF PART 6 — Part 7 continues here ===== -->
+   <script>
 // ============================================================
 // 7. ADMIN PAGE
 // ============================================================
